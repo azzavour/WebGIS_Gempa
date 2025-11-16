@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dasbor Gempa Bumi Interaktif - BMKG</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <script src="https://unpkg.com/@phosphor-icons/web@2.0.3"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <header>
+            <h1>Dasbor Gempa Bumi Interaktif</h1>
+            <p>Data Real-time dari Badan Meteorologi, Klimatologi, dan Geofisika (BMKG)</p>
+        </header>
+
+        <section class="card summary-card">
+            <div id="summary-content">
+                <p>Menganalisis data...</p>
+            </div>
+            <div class="last-updated">
+                <i class="ph-fill ph-clock-clockwise"></i>
+                <span>Terakhir diperbarui: <b id="update-time">...</b></span>
+            </div>
+        </section>
+
+        <div class="main-content">
+            <div class="main-panel">
+                <section id="latest-quake" class="card">
+                    <h2><i class="ph-fill ph-pulse"></i> Gempabumi Terbaru</h2>
+                    <div class="latest-quake-info">
+                        
+                        <div id="latest-mag-container" class="magnitude">
+                            <span id="latest-mag">...</span>
+                            <span>M</span>
+                        </div>
+                        
+                        <div class="details">
+                            <h3 id="latest-wilayah">Memuat data...</h3>
+                            <span class="info-item" id="latest-datetime">
+                                <i class="ph-fill ph-calendar"></i> ...
+                            </span>
+                            <span class="info-item" id="latest-kedalaman">
+                                <i class="ph-fill ph-arrow-down"></i> ...
+                            </span>
+                            <span class="info-item" id="latest-potensi">
+                                <i class="ph-fill ph-broadcast"></i> ...
+                            </span>
+                        </div>
+                    </div>
+                </section>
+                
+                <section id="map-container" class="card">
+                    <h2><i class="ph-fill ph-map-trifold"></i> Peta Sebaran Gempabumi</h2>
+                    <div id="map"></div>
+                    <div class="legend">
+                        <span><span class="dot mag-low"></span> M &lt; 3.0</span>
+                        <span><span class="dot mag-medium"></span> 3.0 - 4.9</span>
+                        <span><span class="dot mag-strong"></span> 5.0 - 5.9</span>
+                        <span><span class="dot mag-severe"></span> M ≥ 6.0</span>
+                    </div>
+                </section>
+            </div>
+
+            <div class="side-panel">
+                <section class="card">
+                    <div class="tabs">
+                        <button class="tab-btn active" data-target="terkini-list"><i class="ph-fill ph-chart-line-up"></i> Terkini (M 5.0+)</button>
+                        <button class="tab-btn" data-target="dirasakan-list"><i class="ph-fill ph-house"></i> Dirasakan</button>
+                    </div>
+                    <div id="terkini-list" class="quake-list active"></div>
+                    <div id="dirasakan-list" class="quake-list"></div>
+                </section>
+            </div>
+        </div>
+
+        <footer>
+            Sumber Data: <a href="https://data.bmkg.go.id/gempabumi/" target="_blank">BMKG Open Data</a>
+        </footer>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dayjs@1/dayjs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dayjs@1/plugin/relativeTime.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dayjs@1/locale/id.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,228 @@
+:root {
+    --color-text-primary: #1a3b5d;
+    --color-text-secondary: #6a7c92;
+    --color-background: #f4f7f9;
+    --color-surface: #ffffff;
+    --color-border: #eef2f5;
+    --color-accent: #ff4d4f;
+
+    --mag-low: #28a745;      /* Hijau */
+    --mag-medium: #ffc107;   /* Kuning */
+    --mag-strong: #fd7e14;   /* Oranye */
+    --mag-severe: #dc3545;   /* Merah */
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background-color: var(--color-background);
+    color: var(--color-text-secondary);
+}
+
+.app-container {
+    width: 95%;
+    max-width: 1600px;
+    margin: 25px auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+header h1 {
+    font-size: 2.2em;
+    color: var(--color-text-primary);
+}
+header p {
+    font-size: 1.1em;
+}
+
+.card {
+    background: var(--color-surface);
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+    border: 1px solid var(--color-border);
+    margin-bottom: 25px;
+}
+.card h2 {
+    margin: 0 0 20px 0;
+    font-size: 1.3em;
+    color: var(--color-text-primary);
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.card h2 i {
+    color: var(--color-accent);
+    font-size: 1.2em;
+}
+
+/* Kartu Ringkasan Analisis */
+.summary-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg, #1a3b5d, #2d5a8a);
+    color: #fff;
+}
+#summary-content p {
+    margin: 0;
+    font-size: 1.2em;
+    font-weight: 500;
+}
+.last-updated {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9em;
+    opacity: 0.8;
+}
+
+.main-content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+.main-panel {
+    flex: 2;
+    min-width: 400px;
+}
+.side-panel {
+    flex: 1;
+    min-width: 300px;
+}
+
+/* Info Gempa Terbaru (Hierarki Baru) */
+.latest-quake-info {
+    display: flex;
+    gap: 25px;
+}
+.magnitude {
+    border-radius: 12px;
+    width: 120px;
+    height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    flex-shrink: 0;
+}
+.magnitude span:first-child {
+    font-size: 3.5em;
+    font-weight: 700;
+}
+.details h3 { /* Lokasi lebih menonjol */
+    font-size: 1.5em;
+    font-weight: 600;
+    color: var(--color-text-primary);
+    margin: 0 0 15px 0;
+}
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.1em;
+    margin-bottom: 10px;
+}
+.info-item i {
+    color: var(--color-text-secondary);
+}
+
+/* Peta dan Legenda */
+#map {
+    height: 450px;
+    border-radius: 8px;
+    background-color: var(--color-border);
+}
+.legend {
+    display: flex;
+    justify-content: space-around;
+    padding-top: 15px;
+    margin-top: 15px;
+    border-top: 1px solid var(--color-border);
+}
+.legend .dot {
+    height: 12px;
+    width: 12px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 8px;
+}
+
+/* Sistem Warna Magnitudo */
+.mag-low { background-color: var(--mag-low); }
+.mag-medium { background-color: var(--mag-medium); }
+.mag-strong { background-color: var(--mag-strong); }
+.mag-severe { background-color: var(--mag-severe); }
+
+/* Daftar Gempa */
+.tabs {
+    display: flex;
+    border-bottom: 2px solid var(--color-border);
+    margin-bottom: 15px;
+}
+.tab-btn {
+    padding: 10px 20px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 1.1em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.tab-btn.active {
+    color: var(--color-text-primary);
+    font-weight: 600;
+    border-bottom: 3px solid var(--color-accent);
+}
+
+.quake-list {
+    display: none;
+    max-height: 600px;
+    overflow-y: auto;
+}
+.quake-list.active {
+    display: block;
+}
+.quake-item {
+    display: flex;
+    gap: 15px;
+    padding: 15px 5px;
+    border-bottom: 1px solid var(--color-border);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+.quake-item:hover {
+    background-color: #f8fafc;
+}
+.quake-mag {
+    font-size: 1.5em;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 8px;
+    color: #fff;
+    min-width: 50px;
+    text-align: center;
+}
+.quake-details p {
+    font-weight: 500;
+    font-size: 1em;
+    margin: 0 0 5px 0;
+}
+.quake-details span {
+    font-size: 0.9em;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+footer {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 20px;
+}
